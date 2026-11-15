@@ -3,7 +3,7 @@ One animated terminal for the top of the README (animated WebP):
 
   1. `neofetch` types itself and prints the card (ASCII logo + info rows)
   2. `doom` is typed, the window splits: Doom demo on the left, and
-     `cat oss` / `ls orgs` typed out in a new pane on the right
+     `cat wins` / `cat work` / `git log --merged` typed out in a new pane on the right
 
 Everything is laid out in 900x452 "logical" pixels and rendered at SCALE x
 for a sharper image. Doom frames come from a raw recording (record_doom.sh)
@@ -136,12 +136,16 @@ def wrap_names(names, width_chars, indent="   "):
 def pane_lines(data, width_chars):
     """Right-pane script: list of lines, each a list of (text, colour)."""
     prompt = f"{data['user']}@{data['host']}:~$ "
-    total = data["oss_total"]
-    lines = [[(prompt, GREEN), ("cat oss", TEXT)],
-             [(" ✓ ", GREEN), (f"{total} merged PRs", TEXT)],
-             [("   ", TEXT), ("in open source", DIM)],
-             [("", TEXT)],
-             [(prompt, GREEN), ("ls orgs", TEXT)]]
+    lines = [[(prompt, GREEN), ("cat wins", TEXT)]]
+    for a in data["achievements"][:3]:
+        lines.append([(" ★ ", GOLD), (clip(a["title"], width_chars - 3), TEXT)])
+        lines.append([("   ", TEXT), (clip(a["event"], width_chars - 3), DIM)])
+    lines.append([(prompt, GREEN), ("cat work", TEXT)])
+    for e in data["experience"][:3]:
+        lines.append([(" ▸ ", PURPLE), (clip(e["role"], width_chars - 3), TEXT)])
+        lines.append([("   ", TEXT), (clip(f"{e['org'].split(' (')[0]} · {e['when']}", width_chars - 3), DIM)])
+    lines.append([(prompt, GREEN), ("git log --merged", TEXT)])
+    lines.append([(" ✓ ", GREEN), (f"{data['oss_total']} merged PRs in OSS", TEXT)])
     for row in wrap_names(data["orgs"], width_chars):
         lines.append([("   ", TEXT), (row, BLUE)])
     return lines
@@ -393,6 +397,8 @@ def main():
     data = {
         "user": term.get("user", USERNAME),
         "host": term.get("host", "github"),
+        "achievements": profile.get("achievements", []),
+        "experience": profile.get("experience", []),
         "oss_total": oss.get("total", len(oss["prs"])),
         "orgs": oss.get("orgs") or sorted({p["repo"].split("/")[0] for p in oss["prs"]}),
     }

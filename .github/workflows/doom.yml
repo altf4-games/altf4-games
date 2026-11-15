@@ -2,7 +2,7 @@ name: Generate terminal animation
 
 on:
   schedule:
-    - cron: "43 4 * * *"   # daily — picks up newly merged PRs
+    - cron: "43 4 * * 1"   # weekly (Mondays) — picks up newly merged PRs
   workflow_dispatch: {}
   push:
     branches: [main]
