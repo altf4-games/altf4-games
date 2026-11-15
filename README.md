@@ -2,7 +2,7 @@
      .github/workflows/doom.yml and the footer by .github/workflows/update-readme.yml. -->
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/altf4-games/altf4-games/doom/terminal.webp" alt="altf4-games@github terminal: neofetch (B.Tech Computer Engineering @ KJSCE, SWE Intern @ Barclays; C++, C#, Python, Go, TypeScript; React, Next.js, FastAPI, Flutter; Unity, Unreal; AWS, Docker, Kubernetes), then a split screen with Doom playing itself next to wins (ETHGlobal Hedera track, 8th Wall game jam, ISTE Pixel Wars) and work (Barclays, VyuXR, ALTF4 Games)" width="900">
+<img src="https://raw.githubusercontent.com/altf4-games/altf4-games/doom/terminal.webp" alt="altf4-games@github terminal: neofetch (B.Tech Computer Engineering @ KJSCE, SWE Intern @ Barclays; C++, C#, Python, Go, TypeScript; React, Next.js, FastAPI, Flutter; Unity, Unreal; AWS, Docker, Kubernetes), then a split screen with Doom playing itself next to the count of merged open-source pull requests and the orgs they went to (microsoft, volcano-sh, is-a-dev, ultralytics)" width="900">
 </div>
 
 <div align="center">

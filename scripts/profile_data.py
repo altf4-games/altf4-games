@@ -61,15 +61,15 @@ def graphql(query, variables):
 
 def fetch_prs(limit=6, exclude_repos=()):
     """Latest merged PRs authored by USERNAME in repos owned by someone else.
-    Returns {"prs": [...newest first], "total": n}, or None on failure."""
+    Returns {"prs": [...newest first], "orgs": [owners, most PRs first], "total": n}, or None on failure."""
     query = """
     query($q: String!) {
-      search(query: $q, type: ISSUE, first: 50) {
+      search(query: $q, type: ISSUE, first: 100) {
         issueCount
         nodes {
           ... on PullRequest {
             number title url mergedAt
-            repository { nameWithOwner stargazerCount }
+            repository { nameWithOwner stargazerCount owner { login } }
           }
         }
       }
@@ -80,13 +80,15 @@ def fetch_prs(limit=6, exclude_repos=()):
     if data is None:
         return None
     excluded = {r.lower() for r in exclude_repos}
-    prs = []
+    prs, owners = [], {}
     for n in data["search"]["nodes"]:
         if not n or not n.get("mergedAt"):
             continue
         repo = n["repository"]["nameWithOwner"]
         if repo.lower() in excluded:
             continue
+        owner = n["repository"]["owner"]["login"]
+        owners[owner] = owners.get(owner, 0) + 1
         prs.append({
             "repo": repo,
             "number": n["number"],
@@ -96,7 +98,8 @@ def fetch_prs(limit=6, exclude_repos=()):
             "stars": n["repository"]["stargazerCount"],
         })
     prs.sort(key=lambda p: p["merged_at"], reverse=True)
-    return {"prs": prs[:limit], "total": data["search"]["issueCount"]}
+    orgs = sorted(owners, key=lambda o: (-owners[o], o.lower()))
+    return {"prs": prs[:limit], "orgs": orgs, "total": len(prs) if excluded else data["search"]["issueCount"]}
 
 
 OSS_CACHE = os.path.join(ROOT, "data", "oss.json")

@@ -3,7 +3,7 @@ One animated terminal for the top of the README (animated WebP):
 
   1. `neofetch` types itself and prints the card (ASCII logo + info rows)
   2. `doom` is typed, the window splits: Doom demo on the left, and
-     `cat wins` / `cat work` / `git log` typed out in a new pane on the right
+     `cat oss` / `ls orgs` typed out in a new pane on the right
 
 Everything is laid out in 900x452 "logical" pixels and rendered at SCALE x
 for a sharper image. Doom frames come from a raw recording (record_doom.sh)
@@ -118,31 +118,37 @@ class Canvas:
 # Content
 # ---------------------------------------------------------------------------
 
+def wrap_names(names, width_chars, indent="   "):
+    """Greedy-wrap a list of names (joined by ', ') into lines."""
+    lines, cur = [], ""
+    for i, n in enumerate(names):
+        piece = n + ("," if i < len(names) - 1 else "")
+        if cur and len(indent) + len(cur) + 1 + len(piece) > width_chars:
+            lines.append(cur)
+            cur = piece
+        else:
+            cur = f"{cur} {piece}".strip()
+    if cur:
+        lines.append(cur)
+    return lines
+
+
 def pane_lines(data, width_chars):
     """Right-pane script: list of lines, each a list of (text, colour)."""
     prompt = f"{data['user']}@{data['host']}:~$ "
-    lines = [[(prompt, GREEN), ("cat wins", TEXT)]]
-    for a in data["achievements"][:3]:
-        lines.append([(" ★ ", GOLD), (clip(a["title"], width_chars - 3), TEXT)])
-        lines.append([("   ", TEXT), (clip(a["event"], width_chars - 3), DIM)])
-    lines.append([(prompt, GREEN), ("cat work", TEXT)])
-    for e in data["experience"][:3]:
-        lines.append([(" ▸ ", PURPLE), (clip(e["role"], width_chars - 3), TEXT)])
-        lines.append([("   ", TEXT), (clip(f"{e['org'].split(' (')[0]} · {e['when']}", width_chars - 3), DIM)])
-    if data["prs"]:
-        lines.append([(prompt, GREEN), ("git log --merged", TEXT)])
-        for p in data["prs"][:5]:
-            ref = f" #{p['number']}"
-            lines.append([(" ✓ ", GREEN), (clip(p["repo"], width_chars - 3 - len(ref)), BLUE), (ref, DIM)])
+    total = data["oss_total"]
+    lines = [[(prompt, GREEN), ("cat oss", TEXT)],
+             [(" ✓ ", GREEN), (f"{total} merged PRs", TEXT)],
+             [("   ", TEXT), ("in open source", DIM)],
+             [("", TEXT)],
+             [(prompt, GREEN), ("ls orgs", TEXT)]]
+    for row in wrap_names(data["orgs"], width_chars):
+        lines.append([("   ", TEXT), (row, BLUE)])
     return lines
 
 
 def doom_messages(data):
-    msgs = [f"MERGED PR #{p['number']} INTO {p['repo']}!".upper() for p in data["prs"][:4]]
-    for a in data["achievements"][:3]:
-        verb = "WON" if a["badge"].lower() == "winner" else a["badge"]
-        msgs.append(f"{verb}: {a['title']}!".upper())
-    return msgs or [f"{USERNAME.upper()} HAS ENTERED THE GAME!"]
+    return [f"{USERNAME.upper()} HAS ENTERED THE GAME!", "PRESS ALT+F4 TO EXIT!"]
 
 
 class _AsciiParser(HTMLParser):
@@ -387,9 +393,8 @@ def main():
     data = {
         "user": term.get("user", USERNAME),
         "host": term.get("host", "github"),
-        "prs": oss["prs"],
-        "achievements": profile.get("achievements", []),
-        "experience": profile.get("experience", []),
+        "oss_total": oss.get("total", len(oss["prs"])),
+        "orgs": oss.get("orgs") or sorted({p["repo"].split("/")[0] for p in oss["prs"]}),
     }
     rows = [(label, str(value).replace("{oss_prs}", str(oss.get("total", len(oss["prs"])))))
             for label, value in term["rows"]]

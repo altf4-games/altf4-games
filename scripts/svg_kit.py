@@ -1,6 +1,6 @@
 """
 SVG building blocks for the profile README: GitHub-matching dark / light
-palettes and the footer card. Everything else (neofetch, Doom, wins, work,
+palettes and the footer card. Everything else (neofetch, Doom, OSS stats,
 PRs) lives in the terminal animation, scripts/build_terminal_anim.py.
 """
 

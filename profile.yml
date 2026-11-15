@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
 # Single place to edit the profile README.
 # Edit this file (even from the GitHub web editor) and the workflows rebuild
-# the terminal animation (neofetch, Doom, wins, work, PRs) and the footer.
+# the terminal animation (neofetch, Doom, OSS PR count + orgs) and the footer.
 #
 # Open-source PRs are NOT listed here: they are fetched from GitHub
 # automatically (merged PRs you authored in repos you don't own).
@@ -44,7 +44,7 @@ experience:
     when: 2016 – present
     what: 22 titles, 100k+ downloads · Captive ported to Nintendo via Upscale Studio
 
-# Shown in the terminal's `cat wins` and as Doom messages. Keep it to the best 3-4.
+# No longer shown in the terminal animation; kept for reference.
 achievements:
   - badge: Winner
     title: Hedera Track
