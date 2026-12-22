@@ -9,7 +9,7 @@
 
 # The portfolio site (PortfoliOS) keeps the current resume link in its admin
 # panel; the README's RESUME badge follows it via <portfolio>/api/content.
-portfolio: https://pradyum.vercel.app
+portfolio: https://pradyum.is-a.dev
 
 terminal:
   user: altf4-games
