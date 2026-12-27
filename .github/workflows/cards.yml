@@ -1,0 +1,28 @@
+name: Update README cards
+on:
+  schedule:
+    - cron: '39 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [new-profile]
+permissions:
+  contents: write
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pedrocatalao/github-cool-readme@86b639a590c2e54f828804779b2e5a353c85751f
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          output: ${{ runner.temp }}/cards
+      - name: Publish to the cards branch
+        run: |
+          git switch --orphan cards
+          cp "$RUNNER_TEMP"/cards/*.svg .
+          git add -- *.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update README cards'
+          git push --force origin cards
