@@ -1,4 +1,23 @@
 user: altf4-games
-show: [summary, languages, contributions]
+show: [about, summary, languages, contributions, streaks, repos]
 count:
   private: false
+look:
+  style: classic
+  color: purple
+  border: true
+cards:
+  about:
+    headline: "Hi, I'm *Pradyum*"
+    lines:
+      - "Software engineer, game developer by passion."
+      - "Into AI, competitive programming, real-time systems and developer tooling."
+    facts:
+      Previously: SWE Intern @ Barclays
+      Hackathons: 4× winner
+      ETHGlobal: 2× winner ('26)
+      CodeChef: 4★
+  contributions:
+    open: false
+  languages:
+    hide: [HTML, CSS]
