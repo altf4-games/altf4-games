@@ -10,13 +10,18 @@ cards:
   about:
     headline: "Hi, I'm *Pradyum*"
     lines:
+      - "Software engineer, game developer by passion."
+      - "Into AI, competitive programming, real-time systems and developer tooling."
       - "Full Stack Developer | Game Developer | AI/ML Enthusiast"
     facts:
-      Previously: SWE Intern @ Barclays
-      ETHOnline '26: Hedera track winner
-      Agentic Markets '26: Hedera prize winner
-      Hackathons: 4× winner
-      CodeChef: 4★
+      Previously: "SWE Intern @ Barclays"
+      ETHGlobal: "2× winner (ETHOnline & Agentic Markets '26)"
+      Hackathons: "4× winner"
+      CGPA: "9.69/10"
+      CodeChef: "4 Stars"
+      LeetCode: "500+ problems solved"
+      Paper: "CVR 2026, Springer"
+      ALTF4 Games: "my studio, 100,000+ downloads"
   summary:
     ring: github
   contributions:
