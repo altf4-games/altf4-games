@@ -17,6 +17,12 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           output: ${{ runner.temp }}/cards
+      - name: Show only all-time numbers on the stats card
+        run: |
+          perl -0pi -e '
+            s{</style>}{  .year { display: none; }\n  .all { animation: none; }\n</style>};
+            s{[\d,]+ in the last 12 months, ([\d,]+ all time)}{$1}g;
+          ' "$RUNNER_TEMP"/cards/summary-*.svg
       - name: Publish to the cards branch
         run: |
           git switch --orphan cards
