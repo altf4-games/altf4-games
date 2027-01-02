@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="219" viewBox="0 0 400 195" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">About</title>
+<desc id="desc">Hi, I&#39;m Pradyum Software engineer, game developer by passion. Into AI, competitive programming, real-time systems and developer tooling. Previously: SWE Intern @ Barclays ETHGlobal: 2× winner: ETHOnline, Agentic Markets Hackathons: 4× winner CGPA: 9.69/10 CodeChef: 4 Stars LeetCode: 500+ problems solved Paper: CVR 2026, Springer ALTF4 Games: my studio, 100,000+ downloads</desc>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+  .label { font-size: 14px; }
+  .value { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .small { font-size: 12px; }
+  .col { font-size: 11px; fill: #7d8590; letter-spacing: 0.04em; }
+  .secondary { fill: #9198a1; }
+  .muted { fill: #7d8590; }
+  .icon { fill: #9198a1; }
+  .fade { animation: fade 0.45s ease-out both; }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow 0.9s cubic-bezier(.2,.7,.2,1) 0.15s both; }
+  .ring { animation: ring 1.2s cubic-bezier(.2,.7,.2,1) 0.2s both; }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop 0.4s ease-out 0.5s both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .fact { opacity: 0; animation: fact 34.4s linear infinite backwards; }
+  @keyframes fact { 0% { opacity: 0; } 1.16%, 11.34% { opacity: 1; } 12.5%, 100% { opacity: 0; } }
+</style>
+<rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="#3d444d"/>
+<text x="20" y="28" class="col">ABOUT</text>
+<g transform="translate(20 66)"><g class="fade" style="animation-delay: 200ms"><text style="font-size: 22px; font-weight: 700;">Hi, I&#39;m <tspan fill="#a371f7">Pradyum</tspan></text></g></g>
+<clipPath id="about"><rect x="0" y="78" width="400" height="66"/></clipPath><g clip-path="url(#about)"><g>
+<g transform="translate(20 94)"><g class="fade" style="animation-delay: 290ms"><text class="label secondary">Software engineer, game developer by passion.</text></g></g>
+<g transform="translate(20 116)"><g class="fade" style="animation-delay: 380ms"><text class="label secondary">Into AI, competitive programming, real-time systems</text></g></g>
+<g transform="translate(20 138)"><g class="fade" style="animation-delay: 470ms"><text class="label secondary">and developer tooling.</text></g></g>
+</g></g>
+<g class="fact" style="animation-delay: 0.00s"><g transform="translate(20 160)"><g class="fade" style="animation-delay: 560ms"><text class="col">PREVIOUSLY</text><text x="97" class="label">SWE Intern @ Barclays</text></g></g></g>
+<g class="fact" style="animation-delay: 4.30s"><g transform="translate(20 160)"><g class="fade" style="animation-delay: 560ms"><text class="col">ETHGLOBAL</text><text x="97" class="label">2× winner: ETHOnline, Agentic Markets</text></g></g></g>
+<g class="fact" style="animation-delay: 8.60s"><g transform="translate(20 160)"><g class="fade" style="animation-delay: 560ms"><text class="col">HACKATHONS</text><text x="97" class="label">4× winner</text></g></g></g>
+<g class="fact" style="animation-delay: 12.90s"><g transform="translate(20 160)"><g class="fade" style="animation-delay: 560ms"><text class="col">CGPA</text><text x="97" class="label">9.69/10</text></g></g></g>
+<g class="fact" style="animation-delay: 17.20s"><g transform="translate(20 160)"><g class="fade" style="animation-delay: 560ms"><text class="col">CODECHEF</text><text x="97" class="label">4 Stars</text></g></g></g>
+<g class="fact" style="animation-delay: 21.50s"><g transform="translate(20 160)"><g class="fade" style="animation-delay: 560ms"><text class="col">LEETCODE</text><text x="97" class="label">500+ problems solved</text></g></g></g>
+<g class="fact" style="animation-delay: 25.80s"><g transform="translate(20 160)"><g class="fade" style="animation-delay: 560ms"><text class="col">PAPER</text><text x="97" class="label">CVR 2026, Springer</text></g></g></g>
+<g class="fact" style="animation-delay: 30.10s"><g transform="translate(20 160)"><g class="fade" style="animation-delay: 560ms"><text class="col">ALTF4 GAMES</text><text x="97" class="label">my studio, 100,000+ downloads</text></g></g></g>
+</svg>
